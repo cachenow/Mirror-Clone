@@ -5,5 +5,12 @@
     "dst": "cachenow/putyy-res-downloader-clone",
     "delete_orphan_releases": false,
     "add_source_line": true
+  },
+  {
+    "id": "Reukix-Reloc",
+    "src": "Reukix/Reloc",
+    "dst": "cachenow/Reukix-Reloc-iOS-Location",
+    "delete_orphan_releases": false,
+    "add_source_line": true
   }
 ]
