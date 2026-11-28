@@ -1,10 +1,4 @@
 [
-#  {
-#    "id": "example_id",
-#    "src": "owner_name/repo_name",
-#    "dst": "your_owner_username/your_owner_repo",
-#    "delete_orphan_releases": false
-#  },
   {
     "id": "putyyres-downloader",
     "src": "putyyres/downloader",
