@@ -1,0 +1,107 @@
+name: Mirror repositories
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每 6 小时执行一次（UTC 00:17 / 06:17 / 12:17 / 18:17）
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  config:
+    runs-on: ubuntu-26.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "matrix=$(jq -c '{include: .}' repos.json)" >> "$GITHUB_OUTPUT"
+
+  mirror:
+    needs: config
+    runs-on: ubuntu-26.04
+
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.config.outputs.matrix) }}
+
+    concurrency:
+      group: mirror-${{ matrix.id }}
+      cancel-in-progress: false
+
+    env:
+      SRC: ${{ matrix.src }}
+      DST: ${{ matrix.dst }}
+      MIRROR_ID: ${{ matrix.id }}
+      DELETE_ORPHAN_RELEASES: ${{ matrix.delete_orphan_releases }}
+      GH_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore Git object cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: .mirror-cache/${{ matrix.id }}.git
+          key: git-mirror-${{ matrix.id }}-${{ github.run_id }}
+          restore-keys: |
+            git-mirror-${{ matrix.id }}-
+
+      - name: Mirror Git branches and tags
+        shell: bash
+        run: bash scripts/mirror-git.sh
+
+      - name: Mirror releases incrementally
+        shell: bash
+        run: bash scripts/mirror-releases.sh
+
+      - name: Save Git object cache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: .mirror-cache/${{ matrix.id }}.git
+          key: git-mirror-${{ matrix.id }}-${{ github.run_id }}
+
+  cleanup-runs:
+    if: always()
+    needs:
+      - config
+      - mirror
+    runs-on: ubuntu-26.04
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Keep only the latest 120 workflow runs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -t OLD_RUN_IDS < <(
+            gh api --paginate \
+              "repos/${GITHUB_REPOSITORY}/actions/workflows/mirror.yml/runs?per_page=100" \
+              --jq '.workflow_runs[] | [.created_at, .id] | @tsv' \
+              | sort -r \
+              | awk 'NR > 120 {print $2}'
+          )
+
+          if (( ${#OLD_RUN_IDS[@]} == 0 )); then
+            echo "No old workflow runs to delete."
+            exit 0
+          fi
+
+          for RUN_ID in "${OLD_RUN_IDS[@]}"; do
+            echo "Deleting workflow run: ${RUN_ID}"
+            gh api --method DELETE \
+              "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}"
+          done
