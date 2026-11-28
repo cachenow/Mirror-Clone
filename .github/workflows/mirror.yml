@@ -42,6 +42,7 @@ jobs:
       DST: ${{ matrix.dst }}
       MIRROR_ID: ${{ matrix.id }}
       DELETE_ORPHAN_RELEASES: ${{ matrix.delete_orphan_releases }}
+      ADD_SOURCE_LINE: ${{ matrix.add_source_line }}
       GH_TOKEN: ${{ secrets.MIRROR_TOKEN }}
 
     steps:
@@ -63,6 +64,10 @@ jobs:
       - name: Mirror releases incrementally
         shell: bash
         run: bash scripts/mirror-releases.sh
+
+      - name: Add source line to destination README
+        shell: bash
+        run: bash scripts/mirror-readme.sh
 
       - name: Save Git object cache
         if: always()
@@ -105,3 +110,4 @@ jobs:
             gh api --method DELETE \
               "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}"
           done
+
