@@ -1,8 +1,8 @@
 [
   {
-    "id": "putyyres-downloader",
-    "src": "putyyres/downloader",
-    "dst": "cachenow/putyyres-downloader-clone",
+    "id": "putyy-res-downloader",
+    "src": "putyy/res-downloader",
+    "dst": "cachenow/putyy-res-downloader-clone",
     "delete_orphan_releases": false
   }
 ]
