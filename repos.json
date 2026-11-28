@@ -3,7 +3,7 @@
     "id": "putyy-res-downloader",
     "src": "putyy/res-downloader",
     "dst": "cachenow/putyy-res-downloader-clone",
-    "delete_orphan_releases": false
+    "delete_orphan_releases": false,
     "add_source_line": true
   }
 ]
