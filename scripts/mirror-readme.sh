@@ -44,7 +44,7 @@ if [[ -z "$README_META" ]]; then
   # 目标仓库还没有 README：新建一个根目录 README.md。
   README_PATH="README.md"
   README_SHA=""
-  printf '# %s\n\n%s\n' "${DST##*/}" "$(build_source_line "$README_PATH")" > "$NEW_FILE"
+  printf '%s\n\n# %s\n' "$(build_source_line "$README_PATH")" "${DST##*/}" > "$NEW_FILE"
   echo "No README in $DST, creating $README_PATH ..."
 else
   IFS=$'\t' read -r README_PATH README_SHA <<<"$README_META"
@@ -52,7 +52,7 @@ else
   gh api -H "Accept: application/vnd.github.raw" "repos/${DST}/readme" > "$CURRENT_FILE"
 
   # 已经带有来源行时不重复提交。
-  if grep -qF "$SRC_URL" "$CURRENT_FILE"; then
+  if [[ "$(head -n 1 "$CURRENT_FILE")" == "$(build_source_line "$README_PATH")" ]]; then
     echo "Source line already present in $README_PATH, nothing to do."
     exit 0
   fi
