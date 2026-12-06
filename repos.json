@@ -19,5 +19,12 @@
     "dst": "cachenow/seanhowarthdev-Roam-Control-iOS-Location",
     "delete_orphan_releases": false,
     "add_source_line": true
+  },
+  {
+    "id": "3899-SimAdmin",
+    "src": "3899/SimAdmin",
+    "dst": "cachenow/3899-SimAdmin-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
   }
 ]
