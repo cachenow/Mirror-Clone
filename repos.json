@@ -26,5 +26,12 @@
     "dst": "cachenow/3899-SimAdmin-clone",
     "delete_orphan_releases": false,
     "add_source_line": true
+  },
+  {
+    "id": "henjicc-say-it",
+    "src": "henjicc/say-it",
+    "dst": "cachenow/henjicc-say-it-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
   }
 ]
