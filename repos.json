@@ -40,5 +40,19 @@
     "dst": "cachenow/MengMengCode-VoCat-clone",
     "delete_orphan_releases": false,
     "add_source_line": true
+  },
+  {
+    "id": "MeowRay-tesla-voice-assistant",
+    "src": "MeowRay/tesla-voice-assistant",
+    "dst": "cachenow/MeowRay-tesla-voice-assistant-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
+  },
+  {
+    "id": "MeowRay-tesla-ble-proxy",
+    "src": "MeowRay/tesla-ble-proxy",
+    "dst": "cachenow/MeowRay-tesla-ble-proxy-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
   }
 ]
