@@ -54,5 +54,20 @@
     "dst": "cachenow/MeowRay-tesla-ble-proxy-clone",
     "delete_orphan_releases": false,
     "add_source_line": true
+  },
+  {
+    "id": "whstudio123-ChipCell",
+    "src": "whstudio123/ChipCell",
+    "dst": "cachenow/whstudio123-ChipCell-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
+  }
+  ,
+  {
+    "id": "jonathanmuller-NoModem",
+    "src": "jonathanmuller/NoModem",
+    "dst": "cachenow/jonathanmuller-NoModem-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
   }
 ]
