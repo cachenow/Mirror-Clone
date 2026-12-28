@@ -61,12 +61,18 @@
     "dst": "cachenow/whstudio123-ChipCell-clone",
     "delete_orphan_releases": false,
     "add_source_line": true
-  }
-  ,
+  },
   {
-    "id": "jonathanmuller-NoModem",
-    "src": "jonathanmuller/NoModem",
-    "dst": "cachenow/jonathanmuller-NoModem-clone",
+    "id": "jiahao2333-PlaidBox",
+    "src": "jiahao2333/PlaidBox",
+    "dst": "cachenow/PlaidBox-tesla-clone",
+    "delete_orphan_releases": false,
+    "add_source_line": true
+  },
+  {
+    "id": "jiahao2333-PlaidBox-Apps",
+    "src": "jiahao2333/PlaidBox-Apps",
+    "dst": "cachenow/jiahao2333-PlaidBox-Apps-tesla-clone",
     "delete_orphan_releases": false,
     "add_source_line": true
   }
